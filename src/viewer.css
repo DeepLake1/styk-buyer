@@ -1,0 +1,254 @@
+.viewer {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: clamp(345px, 31vw, 440px);
+  user-select: none;
+  container-type: inline-size;
+}
+.rotor,
+.blueprint {
+  position: absolute;
+  inset: 0 0 42px;
+  display: grid;
+  place-items: center;
+}
+.rotor {
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: 20px;
+  animation: install 1.15s cubic-bezier(0.16, 0.88, 0.28, 1) both;
+}
+.rotor.grip {
+  cursor: grabbing;
+}
+.rotor img {
+  position: absolute;
+  pointer-events: none;
+  width: 100%;
+  height: 104%;
+  object-fit: contain;
+  filter: drop-shadow(0 28px 20px #0005);
+  transition: scale 0.55s cubic-bezier(0.19, 0.8, 0.25, 1);
+}
+@media (hover: hover) {
+  .rotor:hover img {
+    scale: 1.04;
+  }
+}
+.rotor.grip img {
+  scale: 1.07;
+}
+.blueprint,
+.spec,
+.angle {
+  pointer-events: none;
+}
+.blueprint {
+  z-index: -1;
+  animation: measure 1.9s cubic-bezier(0.18, 0.79, 0.19, 1) both;
+}
+.blueprint::before,
+.blueprint::after,
+.dial {
+  content: '';
+  position: absolute;
+  width: 74%;
+  aspect-ratio: 1;
+  border: 1px solid #aac9f43b;
+  border-radius: 50%;
+}
+.blueprint::after {
+  width: 63%;
+  border-style: dashed;
+  border-color: #aec6ea47;
+}
+.dial {
+  width: 71%;
+  border: 0;
+  background: repeating-conic-gradient(#dbebff88 0 0.4deg, transparent 0.4deg 5deg);
+  mask-image: radial-gradient(closest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+}
+.crosshair {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 0, #c2dbff4a 50%, transparent 100%) center/100% 1px no-repeat,
+    linear-gradient(transparent, #c2dbff4a, transparent) center/1px 100% no-repeat;
+}
+.spec,
+.angle {
+  position: absolute;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #c0d0e7;
+}
+.spec {
+  right: 5%;
+  top: 10%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.spec::before {
+  content: '';
+  width: 17px;
+  border-top: 1px solid #a1bee897;
+  transform-origin: right;
+  transform: rotate(-35deg);
+}
+.angle {
+  left: 3%;
+  top: 23%;
+  text-align: right;
+}
+.viewControls {
+  position: absolute;
+  bottom: 3px;
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  background: #0f1d30ab;
+  border: 1px solid #cfe7ff40;
+  border-radius: 40px;
+  white-space: nowrap;
+  box-shadow: 0 6px 25px #070d161a;
+}
+.viewControls button {
+  border-radius: 24px;
+  padding: 8px 13px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.22s;
+}
+.viewControls button:hover,
+.viewControls [aria-pressed='true'] {
+  background: #e5f1ff22;
+}
+.viewControls button svg {
+  transition: transform 0.35s ease;
+}
+.viewControls button:hover svg {
+  transform: rotate(-18deg);
+}
+.inspector {
+  overflow-x: hidden;
+  width: min(96vw, 1020px);
+  max-width: 96vw;
+  color: white;
+  background: radial-gradient(ellipse at center, #405e82 0, #1d3553 43%, #0d1a2e 80%);
+  padding: 24px 32px;
+  text-align: center;
+  border: 1px solid #b8d7ff47;
+}
+.zoomHead h2 {
+  font-size: clamp(17px, 2.1vw, 25px);
+}
+.zoomHead .icon {
+  color: white;
+}
+.inspector .large {
+  height: min(68dvh, 74vw);
+  width: min(100%, 76vh);
+  margin: auto;
+}
+.inspector p {
+  margin: 18px auto 0;
+  color: #ccdaef;
+  font-size: 14px;
+}
+.inspector::backdrop {
+  background: #010710d9;
+}
+@keyframes install {
+  from {
+    opacity: 0;
+    transform: translateY(-28px) scale(1.25) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes measure {
+  from {
+    opacity: 0;
+    transform: scale(0.7) rotate(-40deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 1020px) {
+  .viewer {
+    height: 320px;
+  }
+  .spec {
+    top: 12%;
+    right: 4%;
+    font-size: 10px;
+  }
+  .angle {
+    top: 19%;
+    font-size: 10px;
+  }
+  .rotor img {
+    height: 100%;
+  }
+}
+@media (max-width: 820px) {
+  .viewer {
+    height: 300px;
+  }
+  .inspector {
+    padding: 18px;
+  }
+  .spec {
+    top: 7%;
+  }
+}
+@media (max-width: 650px) {
+  .viewer {
+    height: 265px;
+    margin-block: -5px 7px;
+  }
+  .rotor,
+  .blueprint {
+    inset: 0 0 45px;
+  }
+  .spec {
+    top: 11%;
+    right: 2%;
+  }
+  .angle {
+    left: 4%;
+  }
+  .blueprint::before {
+    width: min(74%, 235px);
+  }
+  .dial {
+    width: min(71%, 226px);
+  }
+  .blueprint::after {
+    width: min(63%, 200px);
+  }
+  .inspector .large {
+    height: 55vh;
+    margin-top: 8px;
+  }
+  .inspector .zoomHead {
+    text-align: left;
+    gap: 12px;
+  }
+  .inspector p {
+    font-size: 13px;
+  }
+}

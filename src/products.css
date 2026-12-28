@@ -1,0 +1,220 @@
+.catalogTools,
+.viewToggle,
+.tileEta {
+  display: flex;
+  align-items: center;
+}
+.catalogTools {
+  gap: 10px;
+  min-width: 0;
+}
+.catalogTools .search {
+  min-width: 0;
+}
+.viewToggle {
+  flex: none;
+  padding: 3px;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 12px;
+}
+.viewToggle button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 34px;
+  color: var(--muted);
+  border-radius: 9px;
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+.viewToggle button:hover {
+  background: var(--canvas);
+}
+.viewToggle button[aria-pressed='true'] {
+  background: var(--text);
+  color: white;
+}
+.productGallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+.productTile {
+  border-radius: 18px;
+  background: white;
+  border: 1px solid var(--line);
+  transition:
+    box-shadow 0.22s,
+    border-color 0.22s;
+}
+.productTile:hover,
+.productTile:focus-within {
+  border-color: #b7c8db;
+  box-shadow: 0 7px 22px #1221360c;
+}
+.tileMain {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  padding: 8px 18px 17px;
+  width: 100%;
+  border-radius: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.tileArt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  height: 166px;
+  margin-inline: -10px;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 42% 28%, #f8fafc, #e8eef5);
+}
+.tileArt img {
+  width: 80%;
+  height: 93%;
+  object-fit: contain;
+  transition: transform 0.32s ease;
+}
+.tileMain:hover img,
+.tileMain:focus-visible img {
+  transform: translateY(-2px) scale(1.045);
+}
+.tileArt span,
+.tileArt svg {
+  position: absolute;
+  top: 10px;
+  color: var(--muted);
+}
+.tileArt span {
+  left: 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.tileArt svg {
+  right: 10px;
+  transition: transform 0.2s;
+}
+.tileMain[aria-expanded='true'] .tileArt svg {
+  transform: rotate(180deg);
+  color: var(--text);
+}
+.tileLabel,
+.tileNote,
+.tileEta {
+  font-size: 13px;
+  color: var(--muted);
+}
+.tileLabel {
+  margin: 14px 0 4px;
+}
+.tileMain strong {
+  font-size: 16px;
+  line-height: 1.3;
+  min-height: 2.6em;
+  font-weight: 630;
+}
+.tileLabel + span {
+  min-height: 4.2em;
+}
+.tileMain .waiting {
+  align-items: flex-start;
+}
+.tileTotal {
+  margin: 14px 0 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  gap: 6px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 13px;
+}
+.tileTotal b {
+  color: var(--text);
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 550;
+  letter-spacing: -0.025em;
+}
+.tileEta {
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.tileEta small {
+  font-size: inherit;
+}
+.tileDetail {
+  overflow: hidden;
+}
+.tileDetail p {
+  background: var(--canvas);
+  border-radius: 10px;
+  padding: 12px;
+  margin: 0 8px 8px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.tileNote {
+  margin-block: 16px;
+}
+.galleryBox .tableFoot {
+  padding-inline: 0;
+}
+@media (max-width: 1250px) {
+  .productGallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 950px) {
+  .productGallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .catalogTools {
+    flex: 1;
+    justify-content: flex-end;
+  }
+}
+@media (max-width: 760px) {
+  .catalogTools {
+    flex-basis: 100%;
+  }
+  .catalogTools .search {
+    flex: 1;
+  }
+  .viewToggle button {
+    width: 39px;
+    height: 37px;
+  }
+}
+@media (max-width: 630px) {
+  .productGallery {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .tileMain strong,
+  .tileLabel + span {
+    min-height: 0;
+  }
+}
+@media (max-width: 360px) {
+  .catalogTools .search {
+    gap: 5px;
+    padding-inline: 8px;
+  }
+  .catalogTools .search input::placeholder {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tileMain:hover img,
+  .tileMain:focus-visible img {
+    transform: none;
+  }
+}
